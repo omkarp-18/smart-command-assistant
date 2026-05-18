@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AI Panel</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="panel-container">
+
+        <!-- Global Header -->
+        <header class="panel-header">
+            <div class="header-left" id="btn-home" style="cursor:pointer;" title="Home">
+                <span class="icon">🪐</span>
+                <span>Smart Panel</span>
+            </div>
+            <div class="header-right">
+                <span id="current-view-title">Dashboard</span>
+            </div>
+        </header>
+
+        <!-- Dynamic Views Container -->
+        <main class="view-container">
+
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="view active">
+                <div class="welcome-text">What can I help you with?</div>
+                <div class="grid-cards">
+                    <div class="card" data-action="help"
+                        style="grid-column: span 2; background: rgba(79,172,254,0.1); border-color: rgba(79,172,254,0.3);">
+                        <span class="icon">📋</span>
+                        <span>View All Commands</span>
+                    </div>
+                    <div class="card" data-action="todo">
+                        <span class="icon">✅</span>
+                        <span>To-Do List</span>
+                    </div>
+                    <div class="card" data-action="clipboard">
+                        <span class="icon">📝</span>
+                        <span>Clipboard</span>
+                    </div>
+                    <div class="card" data-action="notes">
+                        <span class="icon">🗒️</span>
+                        <span>Quick Notes</span>
+                    </div>
+                    <div class="card" data-action="calculator">
+                        <span class="icon">🧮</span>
+                        <span>Calculator</span>
+                    </div>
+                    <div class="card" data-action="history">
+                        <span class="icon">🕒</span>
+                        <span>History</span>
+                    </div>
+                    <div class="card" data-action="chat" style="grid-column: span 2;">
+                        <span class="icon">💬</span>
+                        <span>Open Chat Mode</span>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <p>Quick Examples:</p>
+                    <span class="pill" data-cmd="search for weather">search for weather</span>
+                    <span class="pill" data-cmd="toggle dark mode">toggle dark mode</span>
+                    <span class="pill" data-cmd="add task email boss">add task...</span>
+                </div>
+            </section>
+
+            <!-- Help / Commands View -->
+            <section id="view-help" class="view">
+                <div class="view-header">
+                    <span>Available Commands</span>
+                </div>
+                <div class="help-content">
+                    <p><strong>🌐 Web & Tabs:</strong></p>
+                    <ul>
+                        <li><span class="cmd-pill" data-cmd="search for news">search for [query]</span></li>
+                        <li><span class="cmd-pill" data-cmd="open new tab">open new tab</span></li>
+                        <li><span class="cmd-pill" data-cmd="close tab">close tab</span></li>
+                        <li><span class="cmd-pill" data-cmd="next tab">next tab</span> / <span class="cmd-pill"
+                                data-cmd="previous tab">previous tab</span></li>
+                        <li><span class="cmd-pill" data-cmd="open github">open [website]</span></li>
+                    </ul>
+
+                    <p><strong>🌟 Cool Features:</strong></p>
+                    <ul>
+                        <li><span class="cmd-pill" data-cmd="toggle dark mode">toggle dark mode</span> (Inverts website
+                            colors!)</li>
+                    </ul>
+
+                    <p><strong>📝 To-Do & Notes:</strong></p>
+                    <ul>
+                        <li><span class="cmd-pill" data-cmd="add task review code">add task [name]</span></li>
+                        <li><span class="cmd-pill" data-cmd="show tasks">show tasks</span></li>
+                        <li><span class="cmd-pill" data-cmd="show notes">show notes</span></li>
+                        <li><span class="cmd-pill" data-cmd="save note Buy milk">save note [text]</span></li>
+                    </ul>
+
+                    <p><strong>📋 Clipboard & Math:</strong></p>
+                    <ul>
+                        <li><span class="cmd-pill" data-cmd="show clipboard">show clipboard</span></li>
+                        <li><span class="cmd-pill" data-cmd="show calculator">show calculator</span></li>
+                        <li><span class="cmd-pill" data-cmd="calculate 25 * 4">calculate [math]</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Chat View -->
+            <section id="view-chat" class="view">
+                <div class="chat-area" id="chat-area">
+                    <div class="message bot-msg">Hello! I am your Smart AI. Send me a command or ask a question.</div>
+                </div>
+            </section>
+
+            <!-- Notes View -->
+            <section id="view-notes" class="view">
+                <div class="view-header">
+                    <span>Quick Notes</span>
+                    <button id="btn-save-note" class="text-btn">Done</button>
+                </div>
+                <textarea id="notes-area"
+                    placeholder="Type your notes here... They are saved automatically!"></textarea>
+            </section>
+
+            <!-- To-Do View -->
+            <section id="view-todo" class="view">
+                <div class="todo-header">Your Tasks</div>
+                <ul class="todo-list" id="todo-list"></ul>
+            </section>
+
+            <!-- Clipboard View -->
+            <section id="view-clipboard" class="view">
+                <div class="view-header">
+                    <span>Clipboard History</span>
+                    <button id="btn-clear-clipboard" class="text-btn">Clear</button>
+                </div>
+                <ul class="clipboard-list" id="clipboard-list"></ul>
+            </section>
+
+            <!-- Calculator View -->
+            <section id="view-calculator" class="view">
+                <div class="calc-container">
+                    <input type="text" id="calc-display" readonly>
+                    <div class="calc-grid">
+                        <button class="calc-btn">7</button><button class="calc-btn">8</button><button
+                            class="calc-btn">9</button><button class="calc-btn op">/</button>
+                        <button class="calc-btn">4</button><button class="calc-btn">5</button><button
+                            class="calc-btn">6</button><button class="calc-btn op">*</button>
+                        <button class="calc-btn">1</button><button class="calc-btn">2</button><button
+                            class="calc-btn">3</button><button class="calc-btn op">-</button>
+                        <button class="calc-btn" id="calc-clear">C</button><button class="calc-btn">0</button><button
+                            class="calc-btn" id="calc-eq">=</button><button class="calc-btn op">+</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History View -->
+            <section id="view-history" class="view">
+                <div class="view-header">
+                    <span>Command History</span>
+                    <button id="btn-clear-history" class="text-btn">Clear</button>
+                </div>
+                <ul class="history-list" id="history-list"></ul>
+            </section>
+
+        </main>
+
+        <!-- Global Input Area -->
+        <footer class="input-container">
+            <div class="input-box">
+                <input type="text" id="command-input" placeholder="Type a command...">
+                <button id="btn-voice" title="Voice Input">🎤</button>
+                <button id="btn-send" title="Send">🚀</button>
+            </div>
+        </footer>
+
+    </div>
+    <script src="panel.js"></script>
+</body>
+
+</html>
